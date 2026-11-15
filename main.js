@@ -425,9 +425,13 @@
   // Elements start with .fade-in (opacity 0, translateY in CSS). When they enter the
   // viewport, we add .visible to trigger the CSS transition. We skip this entirely
   // if the user has prefers-reduced-motion: reduce (accessibility for motion sensitivity).
-  // threshold: 0.1 = fire when 10% of the element is visible. rootMargin '0px 0px -40px
-  // 0px' shrinks the "visible" area by 40px at the bottom, so elements must be a bit
-  // into the viewport before they animate (avoids popping in right at the edge).
+  // threshold: 0 = fire as soon as any part of the element is inside the (shrunk) viewport.
+  // Don't use a percentage threshold here: a ratio like 0.1 means "10% of the element must
+  // be on screen at once," which a tall element can never reach. On phones the Experience
+  // section is ~8000px tall, so it maxed out around 9.6% and stayed invisible forever.
+  // rootMargin '0px 0px -40px 0px' shrinks the "visible" area by 40px at the bottom, so
+  // elements must be a bit into the viewport before they animate (avoids popping in right
+  // at the edge). Once revealed, we stop watching the element; it never fades back out.
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fadeElements = document.querySelectorAll('.section, .hero, .experience-card');
@@ -437,10 +441,11 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
 
     fadeElements.forEach((el) => {
