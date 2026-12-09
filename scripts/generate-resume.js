@@ -68,6 +68,15 @@ function renderResumeHtml(data) {
     )
     .join("");
 
+  const education = data.education
+    ? `
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <p>${escapeHtml(data.education)}</p>
+      </section>
+    `
+    : "";
+
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -210,7 +219,7 @@ function renderResumeHtml(data) {
         <h2 class="section-title">Experience</h2>
         ${experiences}
       </section>
-    </main>
+${education}    </main>
   </body>
 </html>`;
 }
@@ -280,6 +289,7 @@ async function extractDataFromSite() {
         name: pickText(".hero-name"),
         tagline,
         summary: pickText(".summary-text"),
+        education: pickText(".education-text"),
         focusItems: pickList(".focus-list li"),
         experiences,
         technical,
@@ -304,6 +314,7 @@ async function extractDataFromSite() {
       website: "joebader.com",
       linkedin: data.linkedinHref ? data.linkedinHref.replace(/^https?:\/\//, "") : "",
       summary: data.summary || "",
+      education: data.education || "",
       focusItems,
       experiences: data.experiences || [],
       technical: data.technical || []
@@ -445,6 +456,17 @@ function buildDocxParagraphs(data) {
       );
     }
 
+  }
+
+  if (data.education) {
+    children.push(
+      new Paragraph({
+        text: "EDUCATION",
+        heading: HeadingLevel.HEADING_2,
+        spacing: { before: 100, after: 40 }
+      }),
+      new Paragraph({ text: data.education })
+    );
   }
 
   return children;

@@ -109,13 +109,13 @@ joebader.com - Resume Site
         <a class="resume-download-link" href="resume/resume.pdf" download>Download PDF Resume</a>
         <a class="resume-download-link" href="resume/resume.docx" download>Download Word Resume</a>
       </div>
-      <p class="hero-tagline">Engineering leader and hands-on builder of production AI agents, their evaluations, and their safety controls</p>
+      <p class="hero-tagline">Engineering leader who ships product with AI agents</p>
     </section>
 
     <section class="summary section" id="summary" aria-labelledby="summary-heading">
       <h2 id="summary-heading" class="section-heading">Summary</h2>
       <p class="summary-text">
-        Engineering leader with 20+ years building teams and production systems, now focused on AI agents that finish real work safely. As Senior Manager at Riskonnect, led and mentored five engineering teams, raised on-time delivery from 30% to 95%, and helped introduce AI-assisted engineering. As founder of Tuner Logic, personally built a safety-sensitive AI assistant and the multi-agent platform that develops it, where agents author 100% of commits in isolated environments, with limited permissions and human review. Earlier, led client engagements as technical lead at Intuitive Company, now part of EY.
+        Engineering leader with 20+ years of building teams and production software. At Riskonnect, directly managed up to six teams of 5–8 engineers each, raised on-time delivery from 30% to 95%, and personally drove an AI-agent-led migration across thousands of UI files. Now building Tuner Logic, a pre-launch AI product where agents author every commit under human review and safety-critical decisions stay in deterministic code.
       </p>
     </section>
 
@@ -124,27 +124,23 @@ joebader.com - Resume Site
       <dl class="technical-grid">
         <div class="technical-category">
           <dt class="technical-label">Leadership</dt>
-          <dd class="technical-values">Team leadership and mentoring, executive and stakeholder communication, roadmap planning, architecture review, DORA metrics and OKRs, resource allocation</dd>
+          <dd class="technical-values">Team leadership, mentoring, executive communication, roadmaps, architecture review, DORA metrics, OKRs</dd>
         </div>
         <div class="technical-category">
           <dt class="technical-label">Agent Engineering</dt>
-          <dd class="technical-values">Model APIs (Cloudflare Workers AI, Anthropic, OpenAI), tool calling, structured outputs (Zod), context engineering, model routing, multi-agent orchestration, Agent Client Protocol (ACP), Claude Code, Codex</dd>
+          <dd class="technical-values">Multi-agent orchestration, tool calling, structured outputs (Zod), Agent Client Protocol, Claude Code, Codex, model APIs (Anthropic, OpenAI, Cloudflare Workers AI)</dd>
         </div>
         <div class="technical-category">
-          <dt class="technical-label">Evaluation & Controls</dt>
-          <dd class="technical-values">Task-based evals, tool-call trajectory scoring, regression guards, sandboxed execution, scoped bot identities, human approval gates, audit logging</dd>
+          <dt class="technical-label">Evaluation &amp; Controls</dt>
+          <dd class="technical-values">Task-based evals, sandboxed execution, scoped identities, approval gates, audit logging</dd>
         </div>
         <div class="technical-category">
-          <dt class="technical-label">Languages & Frameworks</dt>
-          <dd class="technical-values">TypeScript, JavaScript, Python, SQL, Bash, Ruby, .NET, PHP; React, Node.js, Hono, Drizzle, Rails</dd>
+          <dt class="technical-label">Languages &amp; Frameworks</dt>
+          <dd class="technical-values">TypeScript, JavaScript, Python, SQL, Bash, React, Node.js, Hono, Drizzle, Rails, .NET</dd>
         </div>
         <div class="technical-category">
-          <dt class="technical-label">Cloud & Infrastructure</dt>
-          <dd class="technical-values">Cloudflare (Workers, D1, R2), AWS, Azure, Linux, Docker, Podman, Kubernetes, Terraform</dd>
-        </div>
-        <div class="technical-category">
-          <dt class="technical-label">CI/CD & Testing</dt>
-          <dd class="technical-values">GitHub Actions, Gitea Actions, Jenkins, CircleCI, Azure DevOps, Playwright, Vitest</dd>
+          <dt class="technical-label">Cloud &amp; Delivery</dt>
+          <dd class="technical-values">Cloudflare, AWS, Azure, Docker, Kubernetes, Terraform, GitHub Actions, Playwright, Vitest</dd>
         </div>
       </dl>
     </section>
@@ -155,19 +151,16 @@ joebader.com - Resume Site
       <article class="experience-card">
         <div class="experience-header">
           <h3 class="experience-title">Founder &amp; Principal Engineer</h3>
-          <p class="experience-company">Tuner Logic (tunerlogic.com) | Remote</p>
+          <p class="experience-company">Tuner Logic (tunerlogic.com, pre-launch) | Remote</p>
           <p class="experience-dates">07/2025 - Present</p>
         </div>
         <ul class="experience-bullets">
-          <li>Founded Tuner Logic, an AI-assisted SaaS for automotive performance tuning, where a wrong answer can damage an engine. Sole architect of the product and its delivery platform, from concept through production deployment (3,300+ agent-authored commits under my direction and review).</li>
-          <li>Built the product's AI assistant in TypeScript on Cloudflare Workers. It answers tuning questions by calling 13 tools that read the user's own calibration, log, and dyno data, checks each response against a fixed format, and limits how many steps it can take.</li>
-          <li>Kept the model away from decisions where it could do harm. Corrections and safety checks are calculated by regular code, not the model. Values the model writes for fuel, ignition, and boost tables are held back, and no edit is applied until the user reviews and accepts it. Unsafe requests are refused by fixed rules, in ten languages.</li>
-          <li>Chose models on evidence. A nightly test runs each candidate model through realistic tasks and checks every step it takes against fixed rules, not another model's opinion. Model changes go through a reviewed pull request, and a model that starts failing in production is removed automatically.</li>
-          <li>Built the multi-agent platform that develops the product. Labeling an issue starts a supervised coding agent in its own isolated copy of the code, using any of six coding-agent tools. Agents author 100% of commits, and any session can be watched or taken over from a dashboard or phone.</li>
-          <li>Made long-running agent work recoverable: instructions are saved before an agent starts, the same task never starts twice, and stuck sessions are cleaned up automatically. Added these safeguards after diagnosing live failures, with tests to prevent repeats.</li>
-          <li>Limited what each agent can do. Coding and review agents use separate accounts with narrow permissions, so the agent that writes code cannot approve it and the reviewer cannot change it. Review agents run in isolated containers and treat the content they review as untrusted.</li>
-          <li>Automated the path to production without giving up control. Changes merge only when the exact version being merged has been approved (250+ batches in the first two weeks). The system retries when infrastructure fails and removes the change that broke a batch. A Python release service keeps production credentials away from the build system.</li>
-          <li>Held the product to safety-engineering standards: 100% test coverage of backend code, targets modeled on the ISO 26262 automotive safety standard, health checks every five minutes, and practiced restores.</li>
+          <li>Sole architect of an AI-assisted automotive performance tuning SaaS, where a wrong answer can damage an engine; launch targeted for January 2027.</li>
+          <li>Built a multi-agent development platform where agents author 100% of commits (3,300+ to date) in isolated environments, under separate least-privilege accounts, with human review on every merge.</li>
+          <li>Automated production deployment with approval-gated merges, landing 250+ batches in two weeks while holding 100% backend test coverage and targets modeled on the ISO 26262 automotive safety standard.</li>
+          <li>Built a TypeScript AI assistant on Cloudflare Workers with 13 tools, format checks, and step limits.</li>
+          <li>Kept safety-critical decisions out of the model: table edits require user approval, and unsafe requests are refused by fixed rules in ten languages.</li>
+          <li>Selects models through nightly evaluations scored by fixed rules; failing models are removed automatically.</li>
         </ul>
       </article>
 
@@ -178,13 +171,12 @@ joebader.com - Resume Site
           <p class="experience-dates">12/2021 - 12/2025</p>
         </div>
         <ul class="experience-bullets">
-          <li>Led and mentored five cross-functional engineering teams (5–8 engineers each) on a core B2B SaaS platform, improving on-time delivery from 30% to 95% while meeting reliability targets.</li>
-          <li>Mentored team leads and senior engineers, reported delivery, risk, and milestones to executives, and managed resource allocation across the five teams.</li>
-          <li>Partnered with product and engineering leadership to sequence multi-quarter initiatives and manage stakeholder communications, improving roadmap predictability.</li>
-          <li>Established engineering OKRs, delivery metrics, and review cadences that improved lead time for changes by 4x.</li>
-          <li>Increased pull request throughput by 40% across five teams by applying industry-standard engineering discipline.</li>
-          <li>Helped introduce AI-assisted engineering practices, and led a migration of a legacy Bootstrap interface carried out by AI agents across thousands of UI files.</li>
-          <li>Reviewed architecture for high-impact initiatives, catching weak designs before implementation and reducing long-term platform risk.</li>
+          <li>Directly managed up to six cross-functional teams (5–8 engineers each) on a core B2B SaaS platform, appointing a team lead for each.</li>
+          <li>Mentored team leads and senior engineers, reported delivery, risk, and milestones to executives, and reviewed architecture for high-impact initiatives.</li>
+          <li>Raised on-time delivery from 30% to 95%.</li>
+          <li>Established OKRs and delivery metrics that cut lead time for changes by 4x and lifted pull request throughput by 40%.</li>
+          <li>Personally drove an AI-agent-led migration of a legacy Bootstrap interface across thousands of UI files in six months.</li>
+          <li>Introduced AI-assisted engineering practices across the teams, strengthening code review and reducing overtime while teams met tight deadlines with limited headcount.</li>
         </ul>
       </article>
 
@@ -195,9 +187,8 @@ joebader.com - Resume Site
           <p class="experience-dates">10/2018 - 07/2021</p>
         </div>
         <ul class="experience-bullets">
-          <li>Delivered four high-visibility initiatives as a lead engineer across Comcast's digital sales and account management platforms, including the Allspark transformation team and Buy Online, Pick Up In-Store across five applications and services.</li>
-          <li>Built front-end features for high-traffic customer-facing applications serving millions of users, reducing critical page latency and production defect rates.</li>
-          <li>Owned billing, consent, and call-center workflows tied to revenue and compliance, including a Consent UI handling millions of legal acceptance records.</li>
+          <li>Delivered four initiatives across digital sales and account management platforms serving millions of users, including Buy Online, Pick Up In-Store.</li>
+          <li>Owned billing, consent, and call-center workflows, including a Consent UI handling millions of legal acceptance records.</li>
         </ul>
       </article>
 
@@ -208,7 +199,7 @@ joebader.com - Resume Site
           <p class="experience-dates">10/2017 - 10/2018</p>
         </div>
         <ul class="experience-bullets">
-          <li>Co-founded and led a technology consulting firm delivering custom SaaS, web, and mobile solutions from discovery through production launch, owning architecture, execution, and delivery governance.</li>
+          <li>Co-founded a consulting firm delivering custom SaaS, web, and mobile products.</li>
         </ul>
       </article>
 
@@ -219,8 +210,8 @@ joebader.com - Resume Site
           <p class="experience-dates">02/2016 - 09/2017</p>
         </div>
         <ul class="experience-bullets">
-          <li>Lead Senior Front-End Developer on the Xfinity My Account redesign (about 11 million monthly users), heading tiger teams on key features. The redesign won the Creativity International Gold Award for Web Redesign.</li>
-          <li>Owned billing and payment journeys, among the highest-traffic self-service flows in the application, and partnered across product, design, and service architecture to deliver 26 major releases in 19 months.</li>
+          <li>Led front-end development of the Xfinity My Account redesign (about 11 million monthly users), winner of a Creativity International Gold Award.</li>
+          <li>Owned billing and payment journeys and delivered 26 major releases in 19 months.</li>
         </ul>
       </article>
 
@@ -231,7 +222,7 @@ joebader.com - Resume Site
           <p class="experience-dates">05/2015 - 02/2016</p>
         </div>
         <ul class="experience-bullets">
-          <li>Took a prototype-stage product to market in under six months, leading a mixed team of engineers, contractors, and interns through platform hardening that supported 560% user growth and helped secure follow-on venture funding.</li>
+          <li>Took a prototype to market in under six months, supporting 560% user growth and helping secure follow-on venture funding.</li>
         </ul>
       </article>
 
@@ -242,8 +233,7 @@ joebader.com - Resume Site
           <p class="experience-dates">11/2013 - 05/2015</p>
         </div>
         <ul class="experience-bullets">
-          <li>Led client-facing technical delivery on multidisciplinary teams across three concurrent enterprise engagements, planning architecture with principals and engagement leads.</li>
-          <li>Delivered reusable UI frameworks that made delivery more consistent, and built client relationships that led to follow-on work.</li>
+          <li>Led client-facing technical delivery across three concurrent enterprise engagements and delivered reusable UI frameworks.</li>
         </ul>
       </article>
 
@@ -254,8 +244,7 @@ joebader.com - Resume Site
           <p class="experience-dates">12/2010 - 11/2013</p>
         </div>
         <ul class="experience-bullets">
-          <li>Ran an independent software practice delivering custom SaaS platforms, completing 25+ projects across healthcare, e-commerce, and media with 90% repeat-client business and 95% on-time delivery, bringing on contractors for larger engagements.</li>
-          <li>Designed cloud architectures on AWS and Heroku and scaled hosting infrastructure for high-traffic applications.</li>
+          <li>Completed 25+ custom SaaS projects with 90% repeat-client business and 95% on-time delivery.</li>
         </ul>
       </article>
 
@@ -277,7 +266,7 @@ joebader.com - Resume Site
           <p class="experience-dates">01/2003 - 01/2005, 01/2006 - 09/2009</p>
         </div>
         <ul class="experience-bullets">
-          <li>Rewrote Exam Master Online, a high-availability exam delivery platform, and managed IT infrastructure.</li>
+          <li>Rewrote a high-availability exam delivery platform.</li>
         </ul>
       </article>
 
@@ -288,9 +277,14 @@ joebader.com - Resume Site
           <p class="experience-dates">01/2005 - 01/2006</p>
         </div>
         <ul class="experience-bullets">
-          <li>Redeveloped the cPanel/WHM interface for 12M+ users, improving task completion and time-to-complete by 80%.</li>
+          <li>Redeveloped the cPanel/WHM interface for 12M+ users, cutting time-to-complete by 80%.</li>
         </ul>
       </article>
+    </section>
+
+    <section class="education section" id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading" class="section-heading">Education</h2>
+      <p class="summary-text education-text">Computer Science coursework, University of Delaware</p>
     </section>
 
     <section class="contact section" id="contact" aria-labelledby="contact-heading">
